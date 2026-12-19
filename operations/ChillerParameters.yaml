@@ -1,0 +1,51 @@
+title: Chiller2 Parameters
+description: Parameters of the camera pumped-coolant chiller (CCS agent chiller2; lsst.MTCamera chiller, chiller_maq20, chiller_fpar) mapped to the P&ID LCA-19092, with derived health metrics, refrigerant-valve life tracking and automatic stop/trip classification (cooling-water loss, electrical, valve, controlled).
+authors:
+  - name: Yousuke Utsumi
+    slack: youtsumi
+
+parameters:
+  t_end:
+    type: string
+    description: Time to end this plot. (Now or '2026-12-01 00:00:00')
+    default: "Now"
+
+  duration_in_day:
+    type: number
+    description: Duration (days). Use >= 300 to see a full valve life cycle.
+    default: 30
+
+  figformat:
+    type: string
+    description: Figure format in matplotlib configuration (e.g., 'retina', 'png', 'svg')
+    default: 'retina'
+
+  time_interval:
+    type: string
+    description: Time interval for the overview / derived-metric bins (e.g., '5m' for a few days, '1h' for a year)
+    default: '10m'
+
+  event_resolution:
+    type: string
+    description: Time resolution used for stop detection, valve rate and event zooms
+    default: '1m'
+
+  events_file:
+    type: string
+    description: Local event list (used when running in a checkout of this repository)
+    default: 'ChillerEvents.yaml'
+
+  events_url:
+    type: string
+    description: Event list fetched when the local file is not available (Times Square)
+    default: 'https://raw.githubusercontent.com/lsst/CameraTimesSquare/main/operations/ChillerEvents.yaml'
+
+  extra_events:
+    type: string
+    description: "Ad-hoc extra events, 'YYYY-MM-DD HH:MM|kind|label; ...' (kind = water, electrical, storm, valve, maintenance, other)"
+    default: ''
+
+  zoom_auto:
+    type: boolean
+    description: Also zoom on automatically detected water / abrupt / valve stops that are not in the event list
+    default: true
