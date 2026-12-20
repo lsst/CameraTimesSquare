@@ -1,0 +1,46 @@
+title: Shutter motion fit stability (CTN-002)
+description: Long-term stability of the camera shutter blade motion fits (three-jerks model of CTN-002, ThreeJerksModelv1). The shutterMotionProfile{Open,Close}.json files are located through lsst.sal.MTCamera.logevent_largeFileObjectAvailable in the EFD and read from the LFA (s3://lfa@rubinobs-lfa-cp). The fit parameters t0, t1, t2, j0, j1, j2 of motorEncoderFit and hallSensorFit, and the derived mid-point times, peak velocity and fit residual RMS, are shown as daily medians per blade and motion (PLUSX/MINUSX x open/close), with a stability summary table, hall − encoder differences, first-vs-last distributions, the exposure open time from the fit mid-points compared with endOfImageTelemetry, and a list of outliers.
+authors:
+  - name: Yousuke Utsumi
+    slack: youtsumi
+
+parameters:
+  t_start:
+    type: string
+    description: Time to start this plot ('2025-04-01', or 'None' to use duration_in_day before t_end). Profiles exist since 2025-03 (none in 2026-08/09).
+    default: "2025-04-01"
+
+  t_end:
+    type: string
+    description: Time to end this plot. (Now or '2026-12-01 00:00:00')
+    default: "Now"
+
+  duration_in_day:
+    type: number
+    description: Duration (days), used only when t_start is 'None'
+    default: 365
+
+  exposures_per_day:
+    type: integer
+    description: Exposures sampled per day_obs, evenly spread in seq_num (2 profile files each). ~1000 exposures are taken per night, so reading all is not practical; 20 per day from 2025-04 (~15600 files) takes ~2.5 min.
+    default: 20
+
+  max_workers:
+    type: integer
+    description: Number of threads used to read the JSON files from the LFA
+    default: 4
+
+  outlier_nsigma:
+    type: number
+    description: Profiles further than this many robust sigma (1.4826 MAD) from their motion-group median are listed as outliers
+    default: 6.0
+
+  reference_days:
+    type: integer
+    description: Length (days) of the first and last periods compared in the summary table and the histograms
+    default: 30
+
+  figformat:
+    type: string
+    description: Figure format in matplotlib configuration (e.g., 'retina', 'png', 'svg')
+    default: 'retina'
