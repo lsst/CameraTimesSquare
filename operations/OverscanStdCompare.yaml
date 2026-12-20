@@ -1,5 +1,5 @@
 title: Overscan and REB temperature comparison
-description: Compares the per-amplifier serial overscan noise (STDEV) and level (MEDIAN or MEAN) of all channels between two exposures as scatter plots and as focal plane maps of the fractional difference (layout of CTN-001 Figure 1). Values are read from the post_isr_image header written by IsrTaskLSST (LSST ISR OVERSCAN SERIAL {STDEV|MEDIAN|MEAN} Cxx), so the exposures must have been processed by ISR in the given collection. The REB board and CCD temperatures in the same header (default TEMP6 and CCDTEMP) are compared in the same way. Repositories are searched in order, so exposures that have left the embargo are found in /repo/main.
+description: Compares the per-amplifier serial overscan noise (STDEV) and level (MEDIAN or MEAN) of all channels between two exposures as scatter plots and as focal plane maps of the fractional difference (layout of CTN-001 Figure 1). By default the notebook runs an overscan-only IsrTaskLSST (no bias, dark, flat, linearity, crosstalk or gains; values in ADU) on the raw data of both exposures, so any exposure type can be compared; this takes a few minutes. The values are taken from the header keys written by IsrTaskLSST (LSST ISR OVERSCAN SERIAL {STDEV|MEDIAN|MEAN} Cxx). Alternatively a collection containing post_isr_image can be given, whose headers are read instead. The REB board and CCD temperatures in the same header (default TEMP6 and CCDTEMP) are compared in the same way. Repositories are searched in order, so exposures that have left the embargo are found in /repo/main.
 authors:
   - name: Yousuke Utsumi
     slack: youtsumi
@@ -27,8 +27,8 @@ parameters:
 
   collection:
     type: string
-    description: Collection containing post_isr_image
-    default: "LSSTCam/runs/nightlyValidation"
+    description: '"raw" to run overscan-only ISR on the raw data, or a collection containing post_isr_image'
+    default: "raw"
 
   statistic:
     type: string
@@ -47,7 +47,7 @@ parameters:
 
   max_workers:
     type: integer
-    description: Number of threads used to read the headers
+    description: Number of threads used to run ISR / read the headers
     default: 4
 
   frac_limit:
