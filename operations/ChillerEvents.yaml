@@ -1,27 +1,60 @@
 # Known chiller2 events, read by ChillerParameters.ipynb (Times Square fetches this file from the main branch on GitHub).
 # Add an entry here instead of editing the notebook.
-#   time : UTC, 'YYYY-MM-DD HH:MM' (quote it)
-#   kind : water | electrical | storm | valve | maintenance | other   (sets the line color)
+#   time : UTC start, 'YYYY-MM-DD HH:MM' (quote it)
+#   end  : optional UTC end; every pump stop within [time - 2 h, end + 2 h] is attributed to this event
+#   kind : water | electrical | storm | valve | maintenance | intentional | permit | other   (sets the color)
+#          intentional = planned stop / warm-up,  permit = PCS permit removed by an external condition
 #   label: free text shown on the plots
+# Stops before the notebook parameter operation_start (2025-04-15, commissioning) are classified 'pre-operation' automatically.
 events:
+  - time: '2025-05-21 16:25'
+    kind: water
+    label: Glycol supply interruption (facility)
+  - time: '2025-08-11 17:17'
+    kind: electrical
+    label: Power glitch -> VFD_FAULT
+  - time: '2025-08-30 18:11'
+    kind: water
+    label: Glycol supply interruption (facility)
+  - time: '2026-01-21 03:25'
+    end: '2026-01-25 19:00'
+    kind: permit
+    label: Camera UT Dynalene lost -> UT over temperature -> PCS permit removed
   - time: '2026-02-17 17:58'
     kind: water
-    label: Cooling water lost (trip)
-  - time: '2026-03-04 13:49'
-    kind: water
-    label: Cooling water lost (trip)
+    label: Glycol supply interruption (facility)
+  - time: '2026-03-04 12:01'
+    end: '2026-03-04 14:56'
+    kind: intentional
+    label: Intentional stop to switch the PCS glycol circuit (controlled warm-up)
   - time: '2026-03-20 03:44'
+    end: '2026-03-20 18:51'
     kind: electrical
-    label: Fan-coil unit short -> power loss
-  - time: '2026-06-08 15:45'
-    kind: water
-    label: Cooling water lost (trip)
-  - time: '2026-07-16 13:36'
+    label: PCS electrical-cooling fan short -> power loss
+  - time: '2026-06-08 12:03'
+    end: '2026-06-08 16:27'
+    kind: intentional
+    label: Intentional stop to restore the PCS glycol circuit (controlled warm-up)
+  - time: '2026-07-16 03:04'
+    end: '2026-10-09 19:04'
     kind: storm
     label: Storm shutdown
+  - time: '2026-10-09 19:04'
+    end: '2026-10-25 00:00'
+    kind: maintenance
+    label: Maintenance after the storm, before returning to operation
+  - time: '2026-10-23 23:21'
+    end: '2026-10-24 20:09'
+    kind: water
+    label: Glycol supply interruption (facility)
   - time: '2026-11-15 08:10'
+    end: '2026-11-26 18:22'
     kind: valve
     label: Valve failure (ValveAct >> 3M)
   - time: '2026-11-26 18:22'
     kind: maintenance
     label: Valve replaced (counter reset)
+  - time: '2026-12-02 03:18'
+    end: '2026-12-02 16:01'
+    kind: permit
+    label: Vacuum gauge unreadable -> PCS permit removed (external)
