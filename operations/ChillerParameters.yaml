@@ -42,8 +42,13 @@ parameters:
 
   extra_events:
     type: string
-    description: "Ad-hoc extra events, 'YYYY-MM-DD HH:MM|kind|label; ...' (kind = water, electrical, storm, valve, maintenance, other)"
+    description: "Ad-hoc extra events, 'YYYY-MM-DD HH:MM[/YYYY-MM-DD HH:MM]|kind|label; ...' (kind = water, electrical, storm, valve, maintenance, intentional, permit, other)"
     default: ''
+
+  operation_start:
+    type: string
+    description: Stops before this date (commissioning, before first light) are classified 'pre-operation'
+    default: '2025-04-15'
 
   zoom_auto:
     type: boolean
