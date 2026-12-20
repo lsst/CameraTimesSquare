@@ -7,8 +7,8 @@ authors:
 parameters:
   expid:
     type: string
-    description: Exposure ID
-    default: "MC_O_20251103_000421"
+    description: Exposure ID (obs_id), or "latest" for the newest available exposure
+    default: "latest"
 
   sensor:
     type: string
