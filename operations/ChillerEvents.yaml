@@ -6,6 +6,17 @@
 #          intentional = planned stop / warm-up,  permit = PCS permit removed by an external condition
 #   label: free text shown on the plots
 # Stops before the notebook parameter operation_start (2025-04-15, commissioning) are classified 'pre-operation' automatically.
+#
+# non_operation: periods that are not normal operation (maintenance, repair work). They are shaded grey and stops
+# inside them are classified 'non-operation' (still attributed to events below, but not counted as operation stops).
+non_operation:
+  - start: '2026-07-16 03:04'
+    end: '2026-10-29 00:00'
+    label: Storm shutdown and maintenance
+  - start: '2026-11-16 00:00'
+    end: '2026-11-27 00:00'
+    label: Valve replacement work
+
 events:
   - time: '2025-05-21 16:25'
     kind: water
@@ -40,7 +51,7 @@ events:
     kind: storm
     label: Storm shutdown
   - time: '2026-10-09 19:04'
-    end: '2026-10-25 00:00'
+    end: '2026-10-29 00:00'
     kind: maintenance
     label: Maintenance after the storm, before returning to operation
   - time: '2026-10-23 23:21'
@@ -48,9 +59,13 @@ events:
     kind: water
     label: Glycol supply interruption (facility)
   - time: '2026-11-15 08:10'
-    end: '2026-11-26 18:22'
+    end: '2026-11-16 00:00'
     kind: valve
     label: Valve failure (ValveAct >> 3M)
+  - time: '2026-11-16 00:00'
+    end: '2026-11-26 18:22'
+    kind: maintenance
+    label: Valve replacement work
   - time: '2026-11-26 18:22'
     kind: maintenance
     label: Valve replaced (counter reset)
